@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柯天南 - 产品经理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* === RESET & BASE === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #1a1d28;
+  --text-secondary: #5a5f72;
+  --text-muted: #8c8fa3;
+  --accent: #2b5cd9;
+  --accent-light: #e8eeff;
+  --accent-dark: #1e3fa8;
+  --border: #e6e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-width: 880px;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans SC', 'Noto Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === HERO SECTION === */
+.hero {
+  background: linear-gradient(135deg, #1a1d28 0%, #2a3356 40%, #1e3fa8 100%);
+  color: #ffffff;
+  padding: 64px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(43,92,217,0.15) 0%, transparent 50%);
+  animation: heroShimmer 8s ease-in-out infinite;
+}
+@keyframes heroShimmer {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-2%, -2%); }
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.avatar-wrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  border: 4px solid rgba(255,255,255,0.25);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.8s ease-out;
+}
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero h1 {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  animation: fadeInUp 0.8s ease-out 0.1s both;
+}
+.hero .subtitle {
+  font-size: 1.15rem;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+.hero .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+.hero .tag {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.hero .contact-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+.hero .contact-row span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === MAIN CONTENT === */
+.main-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* === SECTION === */
+.section {
+  margin-bottom: 40px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.section-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* === EXPERIENCE CARDS === */
+.exp-card {
+  position: relative;
+  padding-left: 28px;
+  border-left: 2px solid var(--border);
+  padding-bottom: 32px;
+  margin-left: 8px;
+}
+.exp-card:last-child { padding-bottom: 0; border-left-color: transparent; }
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-light);
+}
+.exp-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.exp-card-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.exp-card-header .company {
+  font-weight: 500;
+  color: var(--accent);
+}
+.exp-card-header .date {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.exp-card .role-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.exp-card .list-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.exp-card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 14px;
+}
+.exp-card ul li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.exp-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.4;
+}
+.exp-card .achievements {
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-top: 12px;
+}
+.exp-card .achievements .list-title {
+  color: var(--accent);
+}
+
+/* === SKILLS GRID === */
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.skill-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.skill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* === EDUCATION === */
+.edu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+.edu-item h3 { font-size: 1rem; font-weight: 600; }
+.edu-item .degree { font-size: 0.88rem; color: var(--text-secondary); }
+.edu-item .date { font-size: 0.85rem; color: var(--text-muted); }
+
+/* === FOOTER === */
+.footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .hero { padding: 44px 20px 36px; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero .subtitle { font-size: 1rem; }
+  .hero .contact-row { font-size: 0.85rem; gap: 12px; }
+  .avatar-wrapper { width: 96px; height: 96px; }
+
+  .main-content { padding: 28px 16px 60px; }
+  .section { padding: 24px 20px; margin-bottom: 24px; }
+  .section h2 { font-size: 1.25rem; }
+
+  .exp-card { padding-left: 20px; margin-left: 4px; }
+  .exp-card-header { flex-direction: column; }
+  .exp-card-header .date { font-size: 0.82rem; }
+  .skills-list { grid-template-columns: 1fr; }
+}
+
+/* === PRINT === */
+@media print {
+  body { background: #fff; }
+  .hero { background: #1a1d28 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section { box-shadow: none; break-inside: avoid; opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- === HERO === -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrapper">
+      <img src="avatar.jpg" alt="柯天南">
+    </div>
+    <h1>柯天南</h1>
+    <p class="subtitle">产品经理</p>
+    <div class="tags">
+      <span class="tag">3年经验</span>
+      <span class="tag">期望城市：武汉</span>
+    </div>
+    <div class="contact-row">
+      <span>&#128222; 13618629725</span>
+      <span>&#9993; 3227671627@qq.com</span>
+      <span>&#127891; 中国地质大学（武汉）硕士</span>
+    </div>
+  </div>
+</header>
+
+<!-- === MAIN === -->
+<main class="main-content">
+
+  <!-- Education -->
+  <section class="section" data-animate>
+    <div class="section-header">
+      <div class="section-icon">&#127891;</div>
+      <h2>教育经历</h2>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>中国地质大学（武汉）</h3>
+        <p class="degree">硕士 · 信息与交互设计</p>
+      </div>
+      <span class="date">2019 — 2022</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>湖北汽车工业学院</h3>
+        <p class="degree">本科 · 工业设计</p>
+      </div>
+      <span class="date">2015 — 2019</span>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" data-animate>
+    <div class="section-header">
+      <div class="section-icon">&#9881;</div>
+      <h2>专业技能</h2>
+    </div>
+    <div class="skills-list">
+      <div class="skill-item"><span class="skill-dot"></span>CET-6 · 雅思综合 7 分</div>
+      <div class="skill-item"><span class="skill-dot"></span>Rhino 三维建模</div>
+      <div class="skill-item"><span class="skill-dot"></span>Photoshop 平面设计</div>
+      <div class="skill-item"><span class="skill-dot"></span>CAD / Civil3D 工程制图</div>
+      <div class="skill-item"><span class="skill-dot"></span>Axure / Mastergo 原型设计</div>
+      <div class="skill-item"><span class="skill-dot"></span>Unity3D 虚拟引擎</div>
+      <div class="skill-item"><span class="skill-dot"></span>C1 驾驶证 · 驾龄 7 年</div>
+    </div>
+  </section>
+
+  <!-- Work Experience - Tencent -->
+  <section class="section" data-animate>
+    <div class="section-header">
+      <div class="section-icon">&#128188;</div>
+      <h2>工作经历</h2>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <h3>产品经理 · <span class="company">腾讯</span></h3>
+        <span class="date">2024.08 — 至今</span>
+      </div>
+      <p class="role-desc">腾讯地图车机版 · 负责腾讯地图车机版的产品工作</p>
+      <p class="list-title">工作内容</p>
+      <ul>
+        <li>负责腾讯地图车机版的需求调研、竞品分析、原型设计、PRD 文档编写、需求评审、开发概要设计评审、测试用例评审、发版等工作，对接 UX 设计、开发、测试、质量等团队，确保产品如期交付</li>
+        <li>负责腾讯车机地图的 POI 详情、语音、多屏、分屏、第三方应用接口、离线等模块的产品工作，主导这些模块完成 8 次版本迭代</li>
+        <li>主导完成了腾讯地图车机版官网由 0 到 1 的产品工作，预计 25 年 7 月上线</li>
+        <li>负责腾讯地图 APK 的对外交付工作，包括白皮书、功能清单、渠道配置、产品介绍 PPT 等</li>
+      </ul>
+      <div class="achievements">
+        <p class="list-title">工作业绩</p>
+        <ul>
+          <li>24 年获得 A 级绩效考核</li>
+          <li>顺利完成所负责模块的产品迭代工作，累计迭代 8 次</li>
+          <li>顺利完成比亚迪秦混动、江铃 CX835 等项目的 APK 交付工作</li>
+          <li>顺利完成腾讯地图车机版官网由 0 到 1 的产品设计与落地工作</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <h3>产品经理 · <span class="company">丰疆智能（武汉）</span></h3>
+        <span class="date">2022.03 — 2024.07</span>
+      </div>
+      <p class="role-desc">挖掘机智能座舱系统 · 通过后装 IMU、GNSS 接收机、平板等设备监测挖机姿态角度和运动轨迹，提高作业效率</p>
+      <p class="list-title">工作内容</p>
+      <ul>
+        <li>负责挖掘机智能座舱系统的需求调研、竞品分析、原型设计、PRD 文档编写、说明书、需求评审/开发概要设计评审/测试用例评审、发版、新版本功能中英文培训等工作，对接 UX 设计、开发、测试、硬件等团队</li>
+        <li>负责挖掘机智能座舱系统的地图导航、语音、用户管理、OTA、车机数据等全部模块的迭代，作为唯一产品经理，主导该系统完成 80+ 次版本迭代</li>
+        <li>前往国内及海外的各地客户现场进行装机，给客户培训，收集客户反馈等工作</li>
+        <li>参加国内及海外的各种工程机械展会，宣讲本司产品及调研竞对产品</li>
+        <li>定期研究行业标杆、更新培训文档，每次新版本发布后给销售、FAE、GTM 及代理进行线上产品培训</li>
+        <li>负责海外经销商、重点客户的需求沟通与答疑</li>
+      </ul>
+      <div class="achievements">
+        <p class="list-title">工作业绩</p>
+        <ul>
+          <li>年终产品评分时，海外多个经销商及重点客户给予本系统 8 分评价（满分 10 分）</li>
+          <li>获得 2022 年度优秀校招生称号、多次获得月度优秀绩效奖金</li>
+          <li>2023 年作为优秀员工获得若干股期权奖励</li>
+          <li>所负责的产品线销售额完成从 0 到每月 30 万美金+的巨大提升</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship -->
+  <section class="section" data-animate>
+    <div class="section-header">
+      <div class="section-icon">&#128269;</div>
+      <h2>实习经历</h2>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <h3>项目助理 · <span class="company">丰疆智能（深圳）</span></h3>
+        <span class="date">2020.11 — 2021.05</span>
+      </div>
+      <p class="role-desc">商用机器人开发 · 消毒机器人、巡检机器人、AGV 物流机器人、送餐机器人、通用底盘等</p>
+      <p class="list-title">工作内容</p>
+      <ul>
+        <li>参与多款 0→1 机器人项目研发及量产全过程，对项目各阶段进行任务拆解并指定负责人及完成时间</li>
+        <li>负责机器人使用说明书的中文编写，协调翻译中心、平面设计中心完成多语言翻译和印刷交付</li>
+        <li>负责机器人、充电桩、电池、遥控器等设备的认证工作（SRRC、TELEC、FCC、CE、PSE、CCC 等）</li>
+        <li>独自带消毒机器人去沈阳参加国际工程机械展会，现场部署、演示、讲解</li>
+        <li>协助硬件工程师拆装机器人、焊电路板、做零部件耐用性测试，协助软件测试</li>
+      </ul>
+      <div class="achievements">
+        <p class="list-title">工作业绩</p>
+        <ul>
+          <li>顺利完成消毒机器人的项目交付工作，完成 100 台量产</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 柯天南 · 在线简历</p>
+</footer>
+
+<script>
+/* === SCROLL ANIMATIONS === */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+/* === SMOOTH SCROLL FOR SAFARI === */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
